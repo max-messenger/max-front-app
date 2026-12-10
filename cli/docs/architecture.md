@@ -20,7 +20,10 @@ cli/
     ├── copy.ts           # Рекурсивное копирование шаблона
     ├── generate/         # Генерация сущностей (FSD)
     │   └── entity.ts          # Оркестратор генерации сущности
-    └── post-process/     # Git init, Vitest, npm install, README gen, clean examples
-    └── templates/        # Шаблоны для генерации файлов
-    └── helpers/          # Утилиты и вспомогательные функции
+    │   ├── post-process/     # Git init, Vitest, npm install, README gen, clean examples, отключение Redact
+    │   │   ├── index.ts          # Оркестратор пост-обработки
+    │   │   ├── redact.ts         # Удаление @tanstack/redact и плагина redact() при отказе от Redact
+    │   │   └── tests.ts          # Настройка Vitest
+    │   └── templates/        # Шаблоны для генерации файлов
+    └── helpers/          # Утилиты и вспомогательные функции (правки vite.config.ts и др.)
 ```

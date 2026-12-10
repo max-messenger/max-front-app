@@ -47,7 +47,11 @@ export async function cleanExamples(targetDir: string, dryRun = false): Promise<
     buildGitIgnore(targetDir),
     buildMockSetup(targetDir)
   ], targetDir, dryRun)
-  await generateEnvFile(targetDir)
+  if (dryRun) {
+    logger.info('  [write]  .env')
+  } else {
+    await generateEnvFile(targetDir)
+  }
 
   spinner.stop(dryRun ? '[dry-run] План очистки сформирован' : 'Примеры удалены')
 }

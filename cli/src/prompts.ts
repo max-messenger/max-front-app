@@ -49,6 +49,12 @@ export async function runPrompts(targetDir: string): Promise<ProjectConfig> {
     },
     {
       type: 'confirm',
+      name: 'useRedact',
+      message: 'Использовать TanStack Redact как runtime для React (меньший размер бандла)?',
+      initial: true,
+    },
+    {
+      type: 'confirm',
       name: 'initTests',
       message: 'Настроить тестирование с помощью Vitest?',
       initial: false,
@@ -85,6 +91,7 @@ export async function runPrompts(targetDir: string): Promise<ProjectConfig> {
     initGit: response.initGit as boolean,
     installDeps: response.installDeps as boolean,
     initTests: response.initTests as boolean,
+    useRedact: response.useRedact as boolean,
     dryRun: false
   }
 }

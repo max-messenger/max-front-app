@@ -13,6 +13,7 @@ export function getDefaultConfig(targetDir: string): ProjectConfig {
     initGit: true,
     installDeps: true,
     initTests: false,
+    useRedact: true,
     dryRun: false,
   }
 }

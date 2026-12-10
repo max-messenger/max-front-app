@@ -11,6 +11,7 @@ export async function getConfig(options: CliOptions, targetDir: string): Promise
   // Переопределяем из CLI-флагов
   if (options.git === false) config.initGit = false
   if (options.install === false) config.installDeps = false
+  if (options.redact === false) config.useRedact = false
   config.dryRun = options.dryRun === true
 
   return config

@@ -43,3 +43,57 @@ export const updateViteConfig = async (targetDir: string, setupFile: string): Pr
     content
   }
 }
+
+/** Импорт плагина Redact в vite.config.ts */
+const REDACT_IMPORT_PATTERN
+  = /^import\s+(?:\{[^}]*\bredact\b[^}]*\}|redact)\s+from\s+['"]@tanstack\/redact\/vite['"]\s*\n/gm
+
+/** Комментарии `//` над вызовом и вызов `redact()`, включая возможное приведение `as Plugin[]` */
+const REDACT_CALL_PATTERN
+  = /(?:^[ \t]*\/\/[^\n]*\n)*^[ \t]*redact\([^)\n]*\)(?:\s+as\s+[\w.[\]<>]+)?,?[ \t]*\n/gm
+
+/**
+ * Удаляет плагин TanStack Redact из vite.config.ts:
+ * строку импорта `@tanstack/redact/vite`, комментарий над вызовом и сам вызов `redact()`.
+ *
+ * Возвращает `null`, если Redact в конфиге отсутствует (например, кастомный шаблон без него).
+ */
+export const removeRedactFromViteConfig = async (targetDir: string): Promise<FileSpec | null> => {
+  const filePath = path.join(targetDir, 'vite.config.ts')
+  let content: string
+  try {
+    content = await fsp.readFile(filePath, 'utf-8')
+  } catch {
+    return null
+  }
+  if (!content.includes('@tanstack/redact')) {
+    return null
+  }
+
+  content = content
+    .replace(REDACT_IMPORT_PATTERN, '')
+    .replace(REDACT_CALL_PATTERN, '')
+
+  // Приведение `as Plugin[]` удалено вместе с вызовом — убираем ставший лишним импорт типа,
+  // иначе tsc упадёт на noUnusedLocals
+  const viteImportPattern = /import\s*\{[^}]*\}\s*from\s*['"]vite['"]/
+  const viteImport = content.match(viteImportPattern)?.[0] ?? ''
+  if (!/\bPlugin\b/.test(content.replace(viteImportPattern, ''))) {
+    content = content.replace(
+      viteImport,
+      viteImport.replace(/,\s*type Plugin\b/, '').replace(/\btype Plugin\s*,\s*/, '')
+    )
+  }
+
+  if (/\bredact\(|@tanstack\/redact/.test(content)) {
+    throw new Error(
+      'Не удалось полностью удалить TanStack Redact из vite.config.ts. '
+      + 'Удалите плагин redact() и импорт @tanstack/redact/vite вручную.'
+    )
+  }
+
+  return {
+    relativePath: filePath,
+    content
+  }
+}
