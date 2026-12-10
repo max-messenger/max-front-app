@@ -20,6 +20,7 @@ program
   .option('--skip-prompts', 'Пропустить интерактивные промпты (использовать значения по умолчанию)')
   .option('--no-git', 'Не инициализировать git')
   .option('--no-install', 'Не устанавливать зависимости')
+  .option('--no-redact', 'Отключить TanStack Redact (удалить плагин и зависимость из проекта)')
   .option('--dry-run', 'Показать план действий без записи файлов и выполнения команд')
   .option('--quiet', 'Минимальный вывод (только ошибки и итог)')
   .action(async (projectName: string | undefined, options: CliOptions) => {

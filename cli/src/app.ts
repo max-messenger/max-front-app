@@ -61,6 +61,9 @@ export async function app(projectName: string | undefined, options: CliOptions):
   } else {
     logger.success('Проект успешно создан!')
     logger.newLine()
+    if (config.useRedact) {
+      logger.step('TanStack Redact подключён как runtime для React — подробности в README')
+    }
     logger.step('Обязательно! Замените переменные в .env на корректные ')
     logger.step('Для старта работы выполните:')
     logger.raw(`  cd ${config.targetDir}`)

@@ -39,3 +39,8 @@ Agent guidance for this repository. See `README.md` for the project overview, ar
 - **Keep it type-checked.** `npm run typecheck` (`tsc -b --noEmit`) must pass. No `any`
   for entity/API shapes — define types in `model/types.ts` and `api/types.ts`. Treat
   API responses as untrusted; type them explicitly rather than casting through.
+- **Treat Redact as a build-time swap.** The template runs on TanStack Redact through the
+  `redact()` plugin in `vite.config.ts`. App code imports only from `react` / `react-dom`;
+  never import from `@tanstack/redact/*` directly. Don't rely on concurrent-only behavior
+  (time slicing, `Profiler` timings, legacy class lifecycles, `__reactFiber$`/`__reactProps$`
+  DOM internals). To opt out at project creation use `--no-redact` (see README §5).

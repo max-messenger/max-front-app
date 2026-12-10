@@ -13,6 +13,8 @@ export interface ProjectConfig {
   installDeps: boolean
   /** Настроить ли тесты */
   initTests: boolean
+  /** Оставить ли TanStack Redact в качестве runtime для React (иначе он удаляется из проекта) */
+  useRedact: boolean
   /** Режим dry-run: показать план действий без записи файлов и выполнения команд */
   dryRun: boolean
 }
@@ -32,7 +34,7 @@ export interface CliOptions extends CommonOptions {
   skipPrompts?: boolean
   git?: boolean
   install?: boolean
-
+  redact?: boolean
 }
 
 export interface GenerateEntityOptions extends CommonOptions {
