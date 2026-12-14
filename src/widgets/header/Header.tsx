@@ -1,6 +1,6 @@
 import { Avatar, Typography } from '@maxhub/max-ui'
 
-import { ThemeToggleButton } from '@/features/toggle-theme'
+import { ColorThemeSelect, ThemeToggleButton } from '@/features/toggle-theme'
 import { useUserFromBridge } from '@/shared/bridge'
 import { classNames } from '@/shared/lib/class-names.ts'
 import { FlexBox } from '@/shared/ui/FlexBox'
@@ -17,7 +17,9 @@ export const Header = ({ sticky = true }: HeaderProps) => {
   return (
     <div className={classNames(styles.container, { [styles.sticky]: sticky })}>
       <header className={styles.header}>
-        <FlexBox alignItems="center" justifyContent="space-between" gap={12}>
+        {/* На узких экранах блок управления не помещается рядом с приветствием —
+            переносим его на отдельную строку и выравниваем по правому краю */}
+        <FlexBox alignItems="center" justifyContent="space-between" wrap="wrap" gap={12} rowGap="8px">
           <FlexBox alignItems="center" gap={10}>
             <Avatar.Container size={44} form="circle">
               {userAvatar
@@ -33,7 +35,10 @@ export const Header = ({ sticky = true }: HeaderProps) => {
               <Typography.Title>{userName}</Typography.Title>
             </FlexBox>
           </FlexBox>
-          <ThemeToggleButton />
+          <FlexBox alignItems="center" gap={8} style={{ marginLeft: 'auto' }}>
+            <ColorThemeSelect />
+            <ThemeToggleButton />
+          </FlexBox>
         </FlexBox>
       </header>
     </div>

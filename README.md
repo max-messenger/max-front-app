@@ -221,7 +221,7 @@ const dogs = await apiRequest<Dog[]>('/dogs', { method: 'GET' })
 
 Компоненты управления темой находятся в каталоге `src/shared/theme/`
 
-`AppThemeProvider` подключает компонент `MaxUI` из библиотеки `@maxhub/max-ui` и передаёт ему настройку цветовой схемы через `colorScheme`
+`AppThemeProvider` подключает компонент `MaxUI` из библиотеки `@maxhub/max-ui` и передаёт ему настройку цветовой схемы через `colorScheme` и цветовую тему через `colorTheme`
 
 Цвета интерфейса доступны через CSS-переменные MaxUI, например `--text-primary` и `--background-surface-floating`
 
@@ -234,7 +234,32 @@ const { colorScheme, toggleColorScheme } = useAppTheme()
 toggleColorScheme()
 ```
 
-Выбранная тема сохраняется в `localStorage` и восстанавливается при следующем открытии приложения
+Выбранная цветовая схема сохраняется в `localStorage` (ключ `color-scheme`) и восстанавливается при следующем открытии приложения
+
+### Цветовые темы
+
+Помимо светлой и тёмной схемы, приложение поддерживает цветовые темы оформления — наборы акцентных и нейтральных цветов из библиотеки `@maxhub/max-ui`: `base` (базовая), `nature`, `neon`, `moscow`, `lebedev`, `feb23`, `mar8`. Тема работает и в светлой, и в тёмной схеме
+
+`AppThemeProvider` передаёт тему в `MaxUI` через `colorTheme`, а также записывает её в атрибут `data-color-theme` тега `<html>` — на него можно опираться в собственных стилях:
+
+```css
+:root[data-color-theme='nature'] {
+  --accent: var(--button-primary);
+}
+```
+
+Для получения текущей темы и её переключения используйте хук `useAppTheme`:
+
+```ts
+import { useAppTheme } from '@/shared/theme'
+
+const { colorTheme, applyColorTheme } = useAppTheme()
+applyColorTheme('nature')
+```
+
+Список доступных тем экспортируется как `APP_COLOR_THEMES`, тип значения — `AppColorTheme`
+
+Выбранная тема сохраняется в `localStorage` (ключ `color-theme`) и восстанавливается при следующем открытии приложения. Переключатель темы в шапке — `ColorThemeSelect` из `src/features/toggle-theme`
 
 ## 9. Уведомления
 
